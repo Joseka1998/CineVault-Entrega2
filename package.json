@@ -1,0 +1,26 @@
+{
+  "name": "cinevault",
+  "version": "2.0.0",
+  "description": "CineVault - Aplicación web de gestión de colecciones cinematográficas (Entrega 2: EJS, JSON y sesiones)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "express",
+    "ejs",
+    "express-session",
+    "json"
+  ],
+  "author": "",
+  "license": "ISC",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0"
+  }
+}

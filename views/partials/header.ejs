@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CineVault: gestiona y consulta tu colección de películas en DVD, Blu-Ray, VHS y digital.">
+    <title><%= title %> · CineVault</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header>
+        <a href="/" class="logo">🎬 CineVault</a>
+        <nav aria-label="Navegación principal">
+            <ul>
+                <li><a href="/" class="<%= active === 'inicio' ? 'active' : '' %>">Inicio</a></li>
+
+                <% if (currentUser) { %>
+                    <li><a href="/coleccion" class="<%= active === 'coleccion' ? 'active' : '' %>">Mi Colección</a></li>
+                    <li><a href="/peliculas" class="<%= active === 'catalogo' ? 'active' : '' %>">Catálogo</a></li>
+                    <li><a href="/contacto" class="<%= active === 'contacto' ? 'active' : '' %>">Contacto</a></li>
+                    <li><span class="user-chip" title="Sesión iniciada como <%= currentUser.username %>">👤 <%= currentUser.name %></span></li>
+                    <li>
+                        <form action="/logout" method="POST" class="logout-form">
+                            <button type="submit" class="btn-logout">Cerrar sesión</button>
+                        </form>
+                    </li>
+                <% } else { %>
+                    <li><a href="/login" class="<%= active === 'login' ? 'active' : '' %>">Iniciar Sesión</a></li>
+                    <li><a href="/contacto" class="<%= active === 'contacto' ? 'active' : '' %>">Contacto</a></li>
+                <% } %>
+            </ul>
+        </nav>
+    </header>
+
+    <% if (flash) { %>
+        <div class="flash flash-<%= flash.type %>" role="status">
+            <span><%= flash.message %></span>
+        </div>
+    <% } %>

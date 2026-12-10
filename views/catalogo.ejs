@@ -1,0 +1,81 @@
+<%- include('partials/header', { title: 'Catálogo', active: 'catalogo' }) %>
+
+<main>
+    <section class="hero hero-compact">
+        <div>
+            <span class="eyebrow">Catálogo comunitario</span>
+            <h1>Catálogo completo de películas</h1>
+            <p>
+                <%= totalMovies %> títulos con sus metadatos completos, cargados dinámicamente
+                desde <code>data/movies.json</code>. Selecciona una película para ver su ficha y
+                las copias que posees.
+            </p>
+        </div>
+        <a href="/coleccion" class="btn btn-secondary">Ir a mi colección</a>
+    </section>
+
+    <section>
+        <div class="section-heading section-heading-wrap">
+            <h2>
+                <% if (query) { %>
+                    Resultados para “<%= query %>” (<%= movies.length %>)
+                <% } else { %>
+                    Todos los títulos (<%= movies.length %>)
+                <% } %>
+            </h2>
+
+            <form class="filters" method="GET" action="/peliculas" role="search">
+                <div class="filter-field filter-search">
+                    <label class="sr-only" for="q">Buscar película</label>
+                    <input
+                        type="search"
+                        id="q"
+                        name="q"
+                        value="<%= query %>"
+                        placeholder="Título, director o género..."
+                    >
+                </div>
+                <button type="submit" class="btn btn-small btn-inline">Buscar</button>
+                <% if (query) { %>
+                    <a href="/peliculas" class="btn btn-secondary btn-small">Limpiar</a>
+                <% } %>
+            </form>
+        </div>
+
+        <% if (movies.length === 0) { %>
+            <div class="empty-state">
+                <span class="empty-icon">🔎</span>
+                <h3>Sin resultados</h3>
+                <p class="muted">No hay películas que coincidan con “<%= query %>”.</p>
+                <a href="/peliculas" class="btn btn-inline">Ver todo el catálogo</a>
+            </div>
+        <% } else { %>
+            <div class="grid-peliculas">
+                <% movies.forEach((movie) => { %>
+                    <article class="card">
+                        <div>
+                            <div class="badges-row">
+                                <span class="badge"><%= movie.genre %></span>
+                                <span class="badge"><%= movie.year %></span>
+                                <span class="badge badge-rating">★ <%= movie.rating %></span>
+                            </div>
+                            <h3><%= movie.title %></h3>
+                            <p><strong>Director:</strong> <%= movie.director %></p>
+                            <p class="muted"><%= movie.synopsis %></p>
+                            <p class="copy-count">
+                                <% if (movie.copyCount > 0) { %>
+                                    🎬 <%= movie.copyCount %> <%= movie.copyCount === 1 ? 'copia tuya' : 'copias tuyas' %>
+                                <% } else { %>
+                                    Sin copias en tu colección
+                                <% } %>
+                            </p>
+                        </div>
+                        <a href="/pelicula/<%= movie.id %>" class="btn">Ver detalle</a>
+                    </article>
+                <% }) %>
+            </div>
+        <% } %>
+    </section>
+</main>
+
+<%- include('partials/footer') %>

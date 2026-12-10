@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - CineVault</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header>
+        <a href="/" class="logo">🎬 CineVault</a>
+        <nav aria-label="Navegación principal">
+            <ul>
+                <li><a href="/">Inicio</a></li>
+                <li><a href="/login" class="active">Iniciar Sesión</a></li>
+                <li><a href="/contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="form-container">
+            <h1 style="margin-bottom: 0.5rem; text-align: center;">Acceso a tu colección</h1>
+            <p style="color: var(--text-muted); text-align: center; margin-bottom: 1.5rem;">Introduce tus credenciales para gestionar tus copias.</p>
+            
+            <!-- Simulación: al enviar redirige a la vista estática de colección -->
+            <form action="/coleccion" method="GET">
+                <div class="form-group">
+                    <label for="username">Nombre de usuario</label>
+                    <input type="text" id="username" name="username" placeholder="Ej: usuario123" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn">Entrar (Simulación)</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>Proyecto DIW - Gestión de Películas (Entrega 1)</p>
+    </footer>
+</body>
+</html>

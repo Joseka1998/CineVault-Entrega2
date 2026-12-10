@@ -1,0 +1,19 @@
+<%- include('partials/header', { title, active: '' }) %>
+
+<main>
+    <section class="hero error-hero">
+        <span class="error-code"><%= statusCode %></span>
+        <h1><%= title %></h1>
+        <p><%= message %></p>
+        <div class="hero-actions">
+            <a href="/" class="btn btn-inline">Volver al inicio</a>
+            <% if (currentUser) { %>
+                <a href="/coleccion" class="btn btn-secondary">Ir a mi colección</a>
+            <% } else { %>
+                <a href="/login" class="btn btn-secondary">Iniciar sesión</a>
+            <% } %>
+        </div>
+    </section>
+</main>
+
+<%- include('partials/footer') %>

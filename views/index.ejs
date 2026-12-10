@@ -1,0 +1,64 @@
+<%- include('partials/header', { title: 'Inicio', active: 'inicio' }) %>
+
+<main>
+    <section class="hero">
+        <span class="eyebrow">Tu videoteca, ordenada</span>
+        <h1>Organiza tu colección cinematográfica</h1>
+        <p>
+            Bienvenido a CineVault, la plataforma para catalogar tus películas en formato
+            físico y digital (DVD, Blu-Ray, VHS y Digital). Controla el estado de conservación
+            de cada copia y consulta su ficha técnica al instante.
+        </p>
+        <div class="hero-actions">
+            <% if (currentUser) { %>
+                <a href="/coleccion" class="btn btn-inline">Ir a mi colección</a>
+                <a href="/peliculas" class="btn btn-secondary">Explorar catálogo</a>
+            <% } else { %>
+                <a href="/login" class="btn btn-inline">Iniciar sesión</a>
+                <a href="/contacto" class="btn btn-secondary">Contacto</a>
+            <% } %>
+        </div>
+    </section>
+
+    <section class="stats" aria-label="Resumen de la plataforma">
+        <div class="stat">
+            <span class="stat-value"><%= stats.movies %></span>
+            <span class="stat-label">películas catalogadas</span>
+        </div>
+        <div class="stat">
+            <span class="stat-value"><%= stats.copies %></span>
+            <span class="stat-label">copias registradas</span>
+        </div>
+        <div class="stat">
+            <span class="stat-value"><%= stats.users %></span>
+            <span class="stat-label">usuarios registrados</span>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-heading">
+            <h2>Películas mejor valoradas</h2>
+            <a href="/peliculas" class="text-link">Ver catálogo completo →</a>
+        </div>
+
+        <div class="grid-peliculas">
+            <% featuredMovies.forEach((movie) => { %>
+                <article class="card">
+                    <div>
+                        <div class="badges-row">
+                            <span class="badge"><%= movie.genre %></span>
+                            <span class="badge"><%= movie.year %></span>
+                            <span class="badge badge-rating">★ <%= movie.rating %></span>
+                        </div>
+                        <h3><%= movie.title %></h3>
+                        <p><strong>Director:</strong> <%= movie.director %></p>
+                        <p class="muted"><%= movie.synopsis %></p>
+                    </div>
+                    <a href="/pelicula/<%= movie.id %>" class="btn">Ver ficha</a>
+                </article>
+            <% }) %>
+        </div>
+    </section>
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,75 @@
+<%- include('partials/header', { title: movie.title, active: 'catalogo' }) %>
+
+<main>
+    <div class="breadcrumb">
+        <a href="/peliculas" class="btn btn-secondary btn-small">← Volver al catálogo</a>
+    </div>
+
+    <article class="detail-container">
+        <div class="badges-row">
+            <span class="badge"><%= movie.genre %></span>
+            <span class="badge">Año: <%= movie.year %></span>
+            <span class="badge badge-rating">★ <%= movie.rating %></span>
+        </div>
+
+        <h1 class="detail-title"><%= movie.title %></h1>
+        <p class="detail-director"><strong>Director:</strong> <%= movie.director %></p>
+
+        <h3>Sinopsis</h3>
+        <p class="muted detail-synopsis"><%= movie.synopsis %></p>
+
+        <div class="detail-meta">
+            <div>
+                <span class="meta-label">Título original</span>
+                <p class="meta-value"><%= movie.originalTitle %></p>
+            </div>
+            <div>
+                <span class="meta-label">Duración</span>
+                <p class="meta-value"><%= movie.duration %> min</p>
+            </div>
+            <div>
+                <span class="meta-label">País</span>
+                <p class="meta-value"><%= movie.country %></p>
+            </div>
+            <div>
+                <span class="meta-label">Idioma original</span>
+                <p class="meta-value"><%= movie.language %></p>
+            </div>
+        </div>
+
+        <h3>Copias en tu colección</h3>
+
+        <% if (copies.length === 0) { %>
+            <div class="empty-state compact">
+                <span class="empty-icon">📭</span>
+                <h3>No tienes copias de este título</h3>
+                <p class="muted">Explora el catálogo para descubrir otros títulos de la comunidad.</p>
+                <a href="/peliculas" class="btn btn-inline">Volver al catálogo</a>
+            </div>
+        <% } else { %>
+            <p class="muted small">
+                Este título aparece en tu colección en <%= copies.length %>
+                <%= copies.length === 1 ? 'formato' : 'formatos' %>. Pulsa en una copia para ver su
+                ficha completa.
+            </p>
+
+            <div class="copies-list">
+                <% copies.forEach((copy) => { %>
+                    <div class="copy-row">
+                        <div>
+                            <div class="badges-row">
+                                <span class="badge"><%= copy.format %></span>
+                                <span class="badge <%= statusClass(copy.status) %>"><%= statusLabel(copy.status) %></span>
+                            </div>
+                            <p><strong><%= copy.edition || 'Edición estándar' %></strong></p>
+                            <p class="muted small">Adquirida el <%= copy.acquiredAt %></p>
+                        </div>
+                        <a href="/copia/<%= copy.id %>" class="btn btn-small btn-inline">Ver copia #<%= copy.id %></a>
+                    </div>
+                <% }) %>
+            </div>
+        <% } %>
+    </article>
+</main>
+
+<%- include('partials/footer') %>

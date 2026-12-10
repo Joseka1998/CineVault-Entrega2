@@ -1,0 +1,107 @@
+<%- include('partials/header', { title: `${movie.title} · Copia #${copy.id}`, active: 'coleccion' }) %>
+
+<main>
+    <div class="breadcrumb">
+        <a href="/coleccion" class="btn btn-secondary btn-small">← Volver a mi colección</a>
+        <a href="/pelicula/<%= movie.id %>" class="btn btn-secondary btn-small">Ver ficha de la película</a>
+    </div>
+
+    <article class="detail-container">
+        <div class="badges-row">
+            <span class="badge"><%= movie.genre %></span>
+            <span class="badge">Año: <%= movie.year %></span>
+            <span class="badge <%= statusClass(copy.status) %>">Estado: <%= statusLabel(copy.status) %></span>
+            <span class="badge">Copia #<%= copy.id %></span>
+        </div>
+
+        <h1 class="detail-title"><%= movie.title %></h1>
+        <p class="detail-director"><strong>Director:</strong> <%= movie.director %></p>
+
+        <h3>Sinopsis</h3>
+        <p class="muted detail-synopsis"><%= movie.synopsis %></p>
+
+        <div class="detail-meta">
+            <div>
+                <span class="meta-label">Formato de la copia</span>
+                <p class="meta-value"><%= copy.format %></p>
+            </div>
+            <div>
+                <span class="meta-label">Edición</span>
+                <p class="meta-value"><%= copy.edition || 'Estándar' %></p>
+            </div>
+            <div>
+                <span class="meta-label">Estado de conservación</span>
+                <p class="meta-value <%= statusTextClass(copy.status) %>">
+                    <%= statusLabel(copy.status) %> (<%= copy.status %>)
+                </p>
+            </div>
+            <div>
+                <span class="meta-label">Propietario</span>
+                <p class="meta-value"><%= currentUser.name %></p>
+            </div>
+            <div>
+                <span class="meta-label">Fecha de adquisición</span>
+                <p class="meta-value"><%= copy.acquiredAt %></p>
+            </div>
+            <div>
+                <span class="meta-label">Duración</span>
+                <p class="meta-value"><%= movie.duration %> min</p>
+            </div>
+        </div>
+
+        <% if (copy.notes) { %>
+            <h3>Notas de la copia</h3>
+            <p class="muted"><%= copy.notes %></p>
+        <% } %>
+
+        <section class="status-panel" aria-labelledby="status-panel-title">
+            <div>
+                <h3 id="status-panel-title">Actualizar estado de conservación</h3>
+                <p class="muted small">
+                    El cambio se guarda de forma persistente en <code>data/users.json</code>.
+                </p>
+            </div>
+
+            <form action="/copia/<%= copy.id %>/estado" method="POST" class="status-form">
+                <label class="sr-only" for="status">Nuevo estado</label>
+                <select id="status" name="status">
+                    <% copyStatuses.forEach((status) => { %>
+                        <option value="<%= status %>" <%= copy.status === status ? 'selected' : '' %>><%= statusLabel(status) %> (<%= status %>)</option>
+                    <% }) %>
+                </select>
+                <button type="submit" class="btn btn-small btn-inline">Guardar estado</button>
+            </form>
+        </section>
+
+        <h3>Copias de este título en tu colección</h3>
+
+        <% if (relatedCopies.length <= 1) { %>
+            <p class="muted small">
+                No tienes otras copias de este título. Esta es la única copia registrada.
+            </p>
+        <% } else { %>
+            <div class="copies-list">
+                <% relatedCopies.forEach((related) => { %>
+                    <div class="copy-row <%= related.id === copy.id ? 'copy-row-selected' : '' %>">
+                        <div>
+                            <div class="badges-row">
+                                <span class="badge"><%= related.format %></span>
+                                <span class="badge <%= statusClass(related.status) %>"><%= statusLabel(related.status) %></span>
+                                <% if (related.id === copy.id) { %>
+                                    <span class="badge badge-current">Copia seleccionada</span>
+                                <% } %>
+                            </div>
+                            <p><strong><%= related.edition || 'Edición estándar' %></strong></p>
+                            <p class="muted small">Copia #<%= related.id %> · Adquirida el <%= related.acquiredAt %></p>
+                        </div>
+                        <% if (related.id !== copy.id) { %>
+                            <a href="/copia/<%= related.id %>" class="btn btn-small btn-inline">Abrir copia #<%= related.id %></a>
+                        <% } %>
+                    </div>
+                <% }) %>
+            </div>
+        <% } %>
+    </article>
+</main>
+
+<%- include('partials/footer') %>

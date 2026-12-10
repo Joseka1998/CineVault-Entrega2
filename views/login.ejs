@@ -1,0 +1,59 @@
+<%- include('partials/header', { title: 'Iniciar sesión', active: 'login' }) %>
+
+<main>
+    <div class="form-container">
+        <h1 class="form-title">Acceso a tu colección</h1>
+        <p class="form-subtitle">
+            Introduce tus credenciales para gestionar tus copias. La validación se realiza
+            contra los usuarios registrados en <code>data/users.json</code>.
+        </p>
+
+        <% if (error) { %>
+            <div class="alert alert-error" role="alert"><%= error %></div>
+        <% } %>
+
+        <form action="/login" method="POST">
+            <div class="form-group">
+                <label for="username">Nombre de usuario</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    value="<%= username %>"
+                    placeholder="Ej: usuario123"
+                    autocomplete="username"
+                    required
+                    autofocus
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Contraseña</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="••••••••"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <input type="hidden" name="next" value="<%= next %>">
+
+            <button type="submit" class="btn">Entrar</button>
+        </form>
+
+        <details class="demo-credentials">
+            <summary>Credenciales de prueba</summary>
+            <ul>
+                <li><code>usuario123</code> / <code>cine123</code> — Carlos Vera (10 copias)</li>
+                <li><code>maria_lopez</code> / <code>cine123</code> — María López (5 copias)</li>
+                <li><code>admin</code> / <code>admin123</code> — Administrador (5 copias)</li>
+            </ul>
+            <p class="muted small">Datos de demostración con fines académicos.</p>
+        </details>
+    </div>
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,86 @@
+<%- include('partials/header', { title: 'Mi colección', active: 'coleccion' }) %>
+
+<main>
+    <section class="hero hero-compact">
+        <div>
+            <span class="eyebrow">Colección personal</span>
+            <h1>Mi Colección de Películas</h1>
+            <p>
+                Bienvenido, <strong><%= currentUser.name %></strong>. Tienes
+                <strong><%= totalCopies %></strong> copias registradas. Cada tarjeta enlaza a la
+                ficha detallada de esa copia mediante su ID.
+            </p>
+        </div>
+        <a href="/peliculas" class="btn btn-secondary">Añadir desde el catálogo</a>
+    </section>
+
+    <section>
+        <div class="section-heading section-heading-wrap">
+            <h2>
+                <%= copies.length %>
+                <%= copies.length === 1 ? 'copia' : 'copias' %>
+                <% if (filters.format || filters.status) { %><span class="muted small">(filtradas)</span><% } %>
+            </h2>
+
+            <form class="filters" method="GET" action="/coleccion">
+                <div class="filter-field">
+                    <label class="sr-only" for="formato">Filtrar por formato</label>
+                    <select id="formato" name="formato">
+                        <option value="">Todos los formatos</option>
+                        <% copyFormats.forEach((format) => { %>
+                            <option value="<%= format %>" <%= filters.format === format ? 'selected' : '' %>><%= format %></option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <div class="filter-field">
+                    <label class="sr-only" for="estado">Filtrar por estado</label>
+                    <select id="estado" name="estado">
+                        <option value="">Todos los estados</option>
+                        <% copyStatuses.forEach((status) => { %>
+                            <option value="<%= status %>" <%= filters.status === status ? 'selected' : '' %>><%= statusLabel(status) %></option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-small btn-inline">Filtrar</button>
+                <% if (filters.format || filters.status) { %>
+                    <a href="/coleccion" class="btn btn-secondary btn-small">Limpiar</a>
+                <% } %>
+            </form>
+        </div>
+
+        <% if (copies.length === 0) { %>
+            <div class="empty-state">
+                <span class="empty-icon">🎞️</span>
+                <h3>No hay copias que coincidan</h3>
+                <p class="muted">
+                    Prueba con otros filtros o consulta el catálogo completo para descubrir títulos.
+                </p>
+                <a href="/coleccion" class="btn btn-inline">Ver toda mi colección</a>
+            </div>
+        <% } else { %>
+            <div class="grid-peliculas">
+                <% copies.forEach((copy) => { %>
+                    <article class="card">
+                        <div>
+                            <div class="badges-row">
+                                <span class="badge"><%= copy.format %></span>
+                                <span class="badge <%= statusClass(copy.status) %>">Estado: <%= statusLabel(copy.status) %></span>
+                            </div>
+                            <h3><%= copy.movie.title %> (<%= copy.movie.year %>)</h3>
+                            <p><strong>Género:</strong> <%= copy.movie.genre %></p>
+                            <p><strong>Director:</strong> <%= copy.movie.director %></p>
+                            <% if (copy.edition) { %>
+                                <p class="muted"><strong>Edición:</strong> <%= copy.edition %></p>
+                            <% } %>
+                        </div>
+                        <a href="/copia/<%= copy.id %>" class="btn">Ver detalle de copia</a>
+                    </article>
+                <% }) %>
+            </div>
+        <% } %>
+    </section>
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Colección - CineVault</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header>
+        <a href="/coleccion" class="logo">🎬 CineVault</a>
+        <nav aria-label="Navegación de usuario">
+            <ul>
+                <li><a href="/coleccion" class="active">Mi Colección</a></li>
+                <li><a href="/contacto">Contacto</a></li>
+                <li><a href="/" class="btn-logout">Cerrar Sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Mi Colección de Películas</h1>
+            <p>Bienvenido, <strong>usuario123</strong>. Aquí tienes el listado de tus copias registradas y su estado actual.</p>
+        </section>
+
+        <section>
+            <div class="grid-peliculas">
+                <article class="card">
+                    <div>
+                        <div class="badges-row">
+                            <span class="badge">DVD</span>
+                            <span class="badge status-fine">Estado: Bueno</span>
+                        </div>
+                        <h3>Interstellar (2014)</h3>
+                        <p><strong>Género:</strong> Ciencia Ficción</p>
+                        <p><strong>Director:</strong> Christopher Nolan</p>
+                    </div>
+                    <a href="/detalle" class="btn">Ver detalle de copia</a>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <div class="badges-row">
+                            <span class="badge">Blu-Ray</span>
+                            <span class="badge status-damaged">Estado: Dañado</span>
+                        </div>
+                        <h3>Parásitos (2019)</h3>
+                        <p><strong>Género:</strong> Drama / Thriller</p>
+                        <p><strong>Director:</strong> Bong Joon-ho</p>
+                    </div>
+                    <a href="/detalle" class="btn">Ver detalle de copia</a>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <div class="badges-row">
+                            <span class="badge">Digital</span>
+                            <span class="badge status-fine">Estado: Bueno</span>
+                        </div>
+                        <h3>Matrix (1999)</h3>
+                        <p><strong>Género:</strong> Acción</p>
+                        <p><strong>Director:</strong> Hermanas Wachowski</p>
+                    </div>
+                    <a href="/detalle" class="btn">Ver detalle de copia</a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Proyecto DIW - Gestión de Películas (Entrega 1)</p>
+    </footer>
+</body>
+</html>

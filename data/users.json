@@ -1,0 +1,212 @@
+[
+  {
+    "id": 1,
+    "username": "usuario123",
+    "password": "cine123",
+    "name": "Carlos Vera",
+    "email": "usuario123@cinevault.test",
+    "memberSince": "2024-01-15",
+    "collection": [
+      {
+        "id": 1,
+        "movieId": 1,
+        "format": "DVD",
+        "status": "fine",
+        "edition": "Edición Especial 2 discos",
+        "acquiredAt": "2021-03-14",
+        "notes": "Incluye libreto de 32 páginas y escenas eliminadas."
+      },
+      {
+        "id": 2,
+        "movieId": 1,
+        "format": "Blu-Ray",
+        "status": "worn",
+        "edition": "Edición remasterizada 4K",
+        "acquiredAt": "2023-11-02",
+        "notes": "La funda exterior presenta marcas leves de uso; el disco está en buen estado."
+      },
+      {
+        "id": 3,
+        "movieId": 2,
+        "format": "Blu-Ray",
+        "status": "damaged",
+        "edition": "Edición Coleccionista",
+        "acquiredAt": "2022-06-18",
+        "notes": "El disco 1 tiene arañazos superficiales y algunas escenas se pixelan."
+      },
+      {
+        "id": 4,
+        "movieId": 3,
+        "format": "Digital",
+        "status": "fine",
+        "edition": "Compra digital HD",
+        "acquiredAt": "2020-08-09",
+        "notes": "Disponible en la biblioteca digital vinculada a la cuenta."
+      },
+      {
+        "id": 5,
+        "movieId": 3,
+        "format": "VHS",
+        "status": "worn",
+        "edition": "Edición original de 1999",
+        "acquiredAt": "1999-12-20",
+        "notes": "Cinta heredada; se conserva en un armario fresco y seco."
+      },
+      {
+        "id": 6,
+        "movieId": 4,
+        "format": "DVD",
+        "status": "fine",
+        "edition": "Edición 40 aniversario",
+        "acquiredAt": "2015-05-10",
+        "notes": "Restaurada digitalmente con audio original y doblaje."
+      },
+      {
+        "id": 7,
+        "movieId": 6,
+        "format": "Blu-Ray",
+        "status": "lost",
+        "edition": "Trilogía extendida",
+        "acquiredAt": "2018-12-24",
+        "notes": "Prestada a un amigo hace meses; pendiente de recuperar."
+      },
+      {
+        "id": 8,
+        "movieId": 9,
+        "format": "Blu-Ray",
+        "status": "fine",
+        "edition": "Edición especial",
+        "acquiredAt": "2019-10-31",
+        "notes": "Incluye el documental sobre la creación de los efectos prácticos."
+      },
+      {
+        "id": 9,
+        "movieId": 11,
+        "format": "Digital",
+        "status": "fine",
+        "edition": "Compra digital 4K",
+        "acquiredAt": "2024-02-14",
+        "notes": "Versión 4K con HDR10+."
+      },
+      {
+        "id": 10,
+        "movieId": 10,
+        "format": "DVD",
+        "status": "worn",
+        "edition": "Edición española",
+        "acquiredAt": "2007-09-05",
+        "notes": "La caja tiene el lomo descolorido por el sol."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "username": "maria_lopez",
+    "password": "cine123",
+    "name": "María López",
+    "email": "maria.lopez@cinevault.test",
+    "memberSince": "2023-09-08",
+    "collection": [
+      {
+        "id": 11,
+        "movieId": 2,
+        "format": "DVD",
+        "status": "fine",
+        "edition": "Edición estándar",
+        "acquiredAt": "2021-01-22",
+        "notes": "Comprada en una feria de cine de segunda mano."
+      },
+      {
+        "id": 12,
+        "movieId": 5,
+        "format": "Blu-Ray",
+        "status": "fine",
+        "edition": "Edición 20 aniversario",
+        "acquiredAt": "2024-04-11",
+        "notes": "Incluye postales y entrevistas al reparto."
+      },
+      {
+        "id": 13,
+        "movieId": 7,
+        "format": "DVD",
+        "status": "worn",
+        "edition": "Edición de coleccionista",
+        "acquiredAt": "2016-07-30",
+        "notes": "Estuche de cartón con esquinas gastadas."
+      },
+      {
+        "id": 14,
+        "movieId": 8,
+        "format": "Blu-Ray",
+        "status": "fine",
+        "edition": "Edición Digibook",
+        "acquiredAt": "2022-12-05",
+        "notes": "Libro de fotogramas incluido."
+      },
+      {
+        "id": 15,
+        "movieId": 12,
+        "format": "DVD",
+        "status": "fine",
+        "edition": "Edición remasterizada",
+        "acquiredAt": "2020-03-17",
+        "notes": "Copia de la colección personal de cine español."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "username": "admin",
+    "password": "admin123",
+    "name": "Administrador CineVault",
+    "email": "admin@cinevault.test",
+    "memberSince": "2022-05-01",
+    "collection": [
+      {
+        "id": 16,
+        "movieId": 6,
+        "format": "DVD",
+        "status": "fine",
+        "edition": "Edición extendida",
+        "acquiredAt": "2014-09-19",
+        "notes": "Copia de referencia para pruebas del catálogo."
+      },
+      {
+        "id": 17,
+        "movieId": 3,
+        "format": "Blu-Ray",
+        "status": "damaged",
+        "edition": "Edición Ultimate",
+        "acquiredAt": "2018-02-27",
+        "notes": "La caja está rota; el disco se reproduce correctamente."
+      },
+      {
+        "id": 18,
+        "movieId": 11,
+        "format": "Blu-Ray",
+        "status": "fine",
+        "edition": "Edición 3D + 2D",
+        "acquiredAt": "2021-11-08",
+        "notes": "Incluye dos discos y funda lenticular."
+      },
+      {
+        "id": 19,
+        "movieId": 1,
+        "format": "Digital",
+        "status": "fine",
+        "edition": "Compra digital HD",
+        "acquiredAt": "2023-06-01",
+        "notes": "Acceso mediante plataforma de streaming."
+      },
+      {
+        "id": 20,
+        "movieId": 12,
+        "format": "Digital",
+        "status": "worn",
+        "edition": "Alquiler digital permanente",
+        "acquiredAt": "2019-08-14",
+        "notes": "Archivo con compresión antigua; se recomienda copia de seguridad."
+      }
+    ]
+  }
+]
